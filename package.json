@@ -1,0 +1,23 @@
+{
+  "name": "proyecto-cisco",
+  "version": "1.0.0",
+  "description": "Monitor de disponibilidad con captura automática de evidencias",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.15.2",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "nodemailer": "^8.0.5",
+    "pg": "^8.20.0",
+    "puppeteer": "^24.42.0"
+  }
+}
