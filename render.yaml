@@ -1,0 +1,33 @@
+databases:
+  - name: cisco-monitor-db
+    plan: free
+    databaseName: monitor
+    user: monitor_user
+    region: ohio
+
+services:
+  - type: web
+    name: monitor-dsnft
+    env: docker
+    plan: free
+    region: ohio
+    healthCheckPath: /api/status
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cisco-monitor-db
+          property: connectionString
+      - key: MONITOR_URL
+        value: https://example.com
+      - key: CHECK_INTERVAL_SECONDS
+        value: "60"
+      - key: REQUEST_TIMEOUT_MS
+        value: "10000"
+      - key: CAPTURE_BROWSER_EVIDENCE
+        value: "true"
+      - key: TIMEZONE
+        value: America/Bogota
+      - key: PGSSL
+        value: "true"
+      - key: PGSSL_REJECT_UNAUTHORIZED
+        value: "false"

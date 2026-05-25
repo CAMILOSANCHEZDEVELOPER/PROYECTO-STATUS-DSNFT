@@ -74,7 +74,7 @@ module.exports = {
   monitorEndAt: parseDateTime(process.env.MONITOR_END_AT),
   monitorErrorKeywords: parseKeywords(process.env.MONITOR_ERROR_KEYWORDS),
   captureBrowserEvidence: parseBoolean(process.env.CAPTURE_BROWSER_EVIDENCE, true),
-  dashboardPort: parseNumber(process.env.DASHBOARD_PORT, 3000),
+  dashboardPort: parseNumber(process.env.PORT, 0) || parseNumber(process.env.DASHBOARD_PORT, 3000),
   timezone: process.env.TIMEZONE || "America/Bogota",
   webhookUrl: process.env.ALERT_WEBHOOK_URL || "",
   emailFrom: process.env.ALERT_EMAIL_FROM || "",

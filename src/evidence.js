@@ -8,6 +8,14 @@ const {
   captureBrowserEvidence,
 } = require("./config");
 
+const LAUNCH_OPTIONS = {
+  headless: true,
+  args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
+  ...(process.env.PUPPETEER_EXECUTABLE_PATH
+    ? { executablePath: process.env.PUPPETEER_EXECUTABLE_PATH }
+    : {}),
+};
+
 const MIN_SCREENSHOT_BYTES = 8 * 1024;
 const BROWSER_CLOSE_RETRY_DELAYS_MS = [150, 350, 700];
 const DEFAULT_PROTOCOL_TIMEOUT_MS = Math.max(30000, requestTimeoutMs * 2);
@@ -128,7 +136,7 @@ async function screenshotLooksValid(screenshotPath) {
 
 async function renderHtmlToScreenshot(htmlContent, screenshotPath) {
   const browser = await puppeteer.launch({
-    headless: true,
+    ...LAUNCH_OPTIONS,
     protocolTimeout: DEFAULT_PROTOCOL_TIMEOUT_MS,
   });
   try {
@@ -166,7 +174,7 @@ async function captureEvidence(url, reason, options = {}) {
 
   if (preferNavigation && !skipNavigation) {
     const browser = await puppeteer.launch({
-      headless: true,
+      ...LAUNCH_OPTIONS,
       protocolTimeout: DEFAULT_PROTOCOL_TIMEOUT_MS,
     });
     const page = await browser.newPage();
@@ -240,7 +248,7 @@ async function captureEvidence(url, reason, options = {}) {
     }
   } else if (!skipNavigation) {
     const browser = await puppeteer.launch({
-      headless: true,
+      ...LAUNCH_OPTIONS,
       protocolTimeout: DEFAULT_PROTOCOL_TIMEOUT_MS,
     });
     const page = await browser.newPage();
